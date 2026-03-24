@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiteForge — New Client Intake · Strickland Technology</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-inner">
+        <div class="brand">
+            <span class="brand-sf">SiteForge</span>
+            <span class="brand-by">by Strickland Technology</span>
+        </div>
+        <span class="nav-version">Internal Tool</span>
+    </div>
+</nav>
+
+<section class="hero-strip">
+    <div class="container">
+        <h1>New Client <span class="accent">Intake</span></h1>
+        <p>Drop in the business info — I'll handle the research, build, and deploy.</p>
+    </div>
+</section>
+
+<section class="main-section">
+    <div class="container">
+        <div class="intake-layout">
+
+            <!-- FORM -->
+            <div class="form-wrap">
+                <form id="intakeForm" action="/submit" method="POST">
+
+                    <div class="form-section">
+                        <div class="form-section-title">🏢 Business Info</div>
+                        <div class="form-group">
+                            <label>Business Name *</label>
+                            <input type="text" name="business_name" required placeholder="e.g. Power Truck Parts LLC">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Industry Type *</label>
+                                <select name="industry" required>
+                                    <option value="">Select industry...</option>
+                                    <option value="hvac">HVAC / Air Conditioning</option>
+                                    <option value="auto-parts">Auto / Truck Parts</option>
+                                    <option value="auto-repair">Auto Repair / Mechanic</option>
+                                    <option value="contractor">General Contractor</option>
+                                    <option value="plumbing">Plumbing</option>
+                                    <option value="electrical">Electrical</option>
+                                    <option value="fitness">Fitness / Gym</option>
+                                    <option value="restaurant">Restaurant / Food</option>
+                                    <option value="retail">Retail / Shop</option>
+                                    <option value="medical">Medical / Dental</option>
+                                    <option value="cleaning">Cleaning / Janitorial</option>
+                                    <option value="landscaping">Landscaping / Lawn</option>
+                                    <option value="trucking">Trucking / Logistics</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>City, State *</label>
+                                <input type="text" name="city_state" required placeholder="e.g. Katy, TX">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Full Address</label>
+                            <input type="text" name="address" placeholder="3313 Porter Rd D Suite 103, Katy TX 77493">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-section-title">📞 Contact Details</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone Number *</label>
+                                <input type="tel" name="phone" required placeholder="(346) 907-6717">
+                            </div>
+                            <div class="form-group">
+                                <label>Email (if known)</label>
+                                <input type="email" name="email" placeholder="owner@business.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Owner / Contact Name</label>
+                            <input type="text" name="owner_name" placeholder="First name or full name">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-section-title">⏰ Hours & Details</div>
+                        <div class="form-group">
+                            <label>Hours of Operation</label>
+                            <input type="text" name="hours" placeholder="Mon–Sat 8AM–6PM, Closed Sunday">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Google Rating (if known)</label>
+                                <input type="text" name="google_rating" placeholder="4.4">
+                            </div>
+                            <div class="form-group">
+                                <label>Number of Google Reviews</label>
+                                <input type="text" name="review_count" placeholder="26">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-section-title">🎨 Site Preferences</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Bilingual? (Spanish/English)</label>
+                                <select name="bilingual">
+                                    <option value="no">No — English only</option>
+                                    <option value="yes">Yes — Spanish + English</option>
+                                    <option value="primary-spanish">Yes — Spanish primary</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Site Theme</label>
+                                <select name="theme">
+                                    <option value="dark">Dark (industrial, bold)</option>
+                                    <option value="light">Light (clean, professional)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Brand Color (optional)</label>
+                            <div class="color-row">
+                                <input type="color" name="brand_color" value="#f97316" class="color-picker">
+                                <input type="text" name="brand_color_hex" placeholder="#f97316" class="color-hex">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Existing Website (if any)</label>
+                            <input type="url" name="existing_site" placeholder="https://theiroldsiteoriftheyhavenone.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Social Media</label>
+                            <input type="text" name="social" placeholder="Facebook: /PowerTruckParts, Instagram: @powertruckparts">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-section-title">📝 Notes</div>
+                        <div class="form-group">
+                            <label>Anything Else I Should Know</label>
+                            <textarea name="notes" rows="4" placeholder="Key services to highlight, competitor sites I should reference, specific photos available, tone of voice, anything about the owner or their customer base..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Pitch Pricing</label>
+                            <select name="pitch_price">
+                                <option value="97">$97/month (standard)</option>
+                                <option value="127">$127/month (premium)</option>
+                                <option value="67">$67/month (intro offer)</option>
+                                <option value="custom">Custom — see notes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        🚀 Submit &amp; Start Build
+                    </button>
+                    <p class="submit-note">This fires to James immediately and kicks off the research + build process.</p>
+                </form>
+            </div>
+
+            <!-- SIDEBAR -->
+            <div class="sidebar">
+                <div class="sidebar-card">
+                    <h3>What Happens Next</h3>
+                    <div class="sidebar-steps">
+                        <div class="s-step"><span>1</span><p>NanoClaw receives the intake and researches the business (Google, reviews, competitors, audience)</p></div>
+                        <div class="s-step"><span>2</span><p>Site draft built from SiteForge template and deployed to <strong>businessname.fly.dev</strong></p></div>
+                        <div class="s-step"><span>3</span><p>Pitch deck updated at <strong>ptparts.fly.dev</strong> (or new pitch page created)</p></div>
+                        <div class="s-step"><span>4</span><p>James gets a summary with all live URLs ready to present</p></div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Color Quick Pick</h3>
+                    <div class="color-swatches">
+                        <div class="swatch" style="background:#f97316" data-color="#f97316" title="Orange — Auto/Industrial"></div>
+                        <div class="swatch" style="background:#2563eb" data-color="#2563eb" title="Blue — HVAC/Home Services"></div>
+                        <div class="swatch" style="background:#dc2626" data-color="#dc2626" title="Red — Fitness/Energy"></div>
+                        <div class="swatch" style="background:#16a34a" data-color="#16a34a" title="Green — Food/Fresh"></div>
+                        <div class="swatch" style="background:#ca8a04" data-color="#ca8a04" title="Yellow — Contractor/Work"></div>
+                        <div class="swatch" style="background:#7c3aed" data-color="#7c3aed" title="Purple — Premium/Modern"></div>
+                        <div class="swatch" style="background:#0891b2" data-color="#0891b2" title="Cyan — Medical/Clean"></div>
+                        <div class="swatch" style="background:#be185d" data-color="#be185d" title="Pink — Beauty/Salon"></div>
+                    </div>
+                    <p class="color-hint">Click a swatch to apply</p>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Recent Builds</h3>
+                    <div class="recent-list">
+                        <a href="https://powertruckparts.fly.dev" target="_blank" class="recent-item">
+                            <span class="recent-dot" style="background:#f97316"></span>
+                            <div><strong>Power Truck Parts LLC</strong><small>Katy, TX · Auto Parts</small></div>
+                        </a>
+                        <a href="https://blowincoldac.fly.dev" target="_blank" class="recent-item">
+                            <span class="recent-dot" style="background:#2563eb"></span>
+                            <div><strong>Blowin Cold AC</strong><small>Houston, TX · HVAC</small></div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <span class="brand-sf">SiteForge</span> <span class="brand-by">by Strickland Technology</span>
+        <span style="margin-left:auto;color:#555;">Internal use only</span>
+    </div>
+</footer>
+
+<script>
+// Color picker sync
+const colorPicker = document.querySelector('.color-picker');
+const colorHex = document.querySelector('.color-hex');
+colorPicker.addEventListener('input', () => { colorHex.value = colorPicker.value; });
+colorHex.addEventListener('input', () => {
+    if (/^#[0-9a-f]{6}$/i.test(colorHex.value)) colorPicker.value = colorHex.value;
+});
+
+// Swatch click
+document.querySelectorAll('.swatch').forEach(s => {
+    s.addEventListener('click', () => {
+        const c = s.dataset.color;
+        colorPicker.value = c;
+        colorHex.value = c;
+    });
+});
+
+// Submit loading state
+document.getElementById('intakeForm').addEventListener('submit', () => {
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Submitting...';
+    btn.disabled = true;
+});
+</script>
+</body>
+</html>

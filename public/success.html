@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intake Submitted — SiteForge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="container nav-inner"><div class="brand"><span class="brand-sf">SiteForge</span><span class="brand-by">by Strickland Technology</span></div><span class="nav-version">Internal Tool</span></div></nav>
+
+<section class="success-section">
+    <div class="container">
+        <div class="success-card" id="successCard">
+            <div class="success-icon">🚀</div>
+            <h1>Intake <span class="accent">Received!</span></h1>
+            <p>James has been notified. NanoClaw will research the business, build the site, and have it deployed with a summary ready.</p>
+
+            <div class="summary-box" id="summaryBox">
+                <!-- populated by JS from URL params -->
+            </div>
+
+            <p style="font-size:0.875rem;">Typical turnaround: <strong style="color:#fff;">60–90 minutes</strong></p>
+            <a href="/" class="submit-btn" style="display:inline-block;text-decoration:none;margin-top:1.5rem;padding:0.85rem 2rem;width:auto;">Submit Another Client</a>
+        </div>
+    </div>
+</section>
+
+<footer class="footer"><div class="container"><span class="brand-sf">SiteForge</span><span class="brand-by" style="margin-left:0.5rem;">by Strickland Technology</span></div></footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const box = document.getElementById('summaryBox');
+const fields = [
+    ['business', 'Business'],
+    ['industry', 'Industry'],
+    ['city', 'City'],
+    ['phone', 'Phone'],
+    ['bilingual', 'Bilingual'],
+    ['theme', 'Theme'],
+];
+let html = '';
+fields.forEach(([key, label]) => {
+    const val = params.get(key);
+    if (val) html += `<div class="row"><span class="label">${label}</span><span class="value">${decodeURIComponent(val)}</span></div>`;
+});
+box.innerHTML = html || '<p style="color:#555;font-size:0.875rem;">Submission confirmed.</p>';
+</script>
+</body>
+</html>
